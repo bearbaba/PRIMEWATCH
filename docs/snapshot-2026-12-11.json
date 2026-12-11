@@ -1,0 +1,185 @@
+{
+ "rpc_url": "https://rpc.testnet-chain.genlayer.com/",
+ "chain_id": 4221,
+ "staking_address": "0x711d111510af2bb35c3929b709677a1e9f8ffce2",
+ "observed_at_unix": 1796967809,
+ "block_number": 956316,
+ "block_timestamp": 1796967770,
+ "current_epoch": 2,
+ "min_stake_wei": 42000000000000000000000,
+ "epoch_min_duration": 86400,
+ "epoch_start_unix": 1796907937,
+ "can_advance": false,
+ "selectable_count": 48,
+ "joined_count": 107,
+ "banned": [
+  {
+   "validator": "0x0c1200dedb4b2663a9ff082effc7183ba652d261",
+   "until_epoch_banned": 4,
+   "permanently_banned": false
+  },
+  {
+   "validator": "0x74ba5d8a0dc03c48bc2dd102c716816d400adf7f",
+   "until_epoch_banned": 4,
+   "permanently_banned": false
+  }
+ ],
+ "quarantined": [
+  {
+   "validator": "0x0c1200dedb4b2663a9ff082effc7183ba652d261",
+   "until_epoch_banned": 4,
+   "permanently_banned": false
+  },
+  {
+   "validator": "0x74ba5d8a0dc03c48bc2dd102c716816d400adf7f",
+   "until_epoch_banned": 4,
+   "permanently_banned": false
+  }
+ ],
+ "validators": [
+  {
+   "address": "0xfd24f8a2374ee17c771ab5cbadbcf03776bd1f04",
+   "node_status": "offline",
+   "e_banned": 0,
+   "e_primed": 2,
+   "vstake_wei": 1000000000000000000,
+   "vshares": 1000000000000000000,
+   "dstake_wei": 0,
+   "dshares": 0,
+   "vdeposit_wei": 42000000000000000000000,
+   "vwithdrawal_wei": 0,
+   "has_unclaimed_rewards": false,
+   "pending_deposit_wei": 42000000000000000000000,
+   "pending_withdrawal_wei": 0,
+   "is_banned": false,
+   "in_selectable_set": false,
+   "banned_record": null,
+   "quarantined_record": null
+  },
+  {
+   "address": "0x80f49656ba8640f213c803a307e6924b60f64c32",
+   "node_status": "unknown",
+   "e_banned": 0,
+   "e_primed": 2,
+   "vstake_wei": 42000000000000000000000,
+   "vshares": 42000000000000000000000,
+   "dstake_wei": 0,
+   "dshares": 0,
+   "vdeposit_wei": 0,
+   "vwithdrawal_wei": 0,
+   "has_unclaimed_rewards": true,
+   "pending_deposit_wei": 0,
+   "pending_withdrawal_wei": 0,
+   "is_banned": false,
+   "in_selectable_set": true,
+   "banned_record": null,
+   "quarantined_record": null
+  },
+  {
+   "address": "0x15bdd9ed404e8cf50f47f6352b71edbcde76c5e2",
+   "node_status": "unknown",
+   "e_banned": 0,
+   "e_primed": 2,
+   "vstake_wei": 42000000000000000000000,
+   "vshares": 42000000000000000000000,
+   "dstake_wei": 0,
+   "dshares": 0,
+   "vdeposit_wei": 0,
+   "vwithdrawal_wei": 0,
+   "has_unclaimed_rewards": true,
+   "pending_deposit_wei": 0,
+   "pending_withdrawal_wei": 0,
+   "is_banned": false,
+   "in_selectable_set": true,
+   "banned_record": null,
+   "quarantined_record": null
+  },
+  {
+   "address": "0xed1fd29b658c9421bcd2fdcd2d10fa00889d52c3",
+   "node_status": "unknown",
+   "e_banned": 0,
+   "e_primed": 2,
+   "vstake_wei": 42000000000000000000000,
+   "vshares": 42000000000000000000000,
+   "dstake_wei": 0,
+   "dshares": 0,
+   "vdeposit_wei": 0,
+   "vwithdrawal_wei": 0,
+   "has_unclaimed_rewards": true,
+   "pending_deposit_wei": 0,
+   "pending_withdrawal_wei": 0,
+   "is_banned": false,
+   "in_selectable_set": true,
+   "banned_record": null,
+   "quarantined_record": null
+  },
+  {
+   "address": "0x0c1200dedb4b2663a9ff082effc7183ba652d261",
+   "node_status": "unknown",
+   "e_banned": 4,
+   "e_primed": 0,
+   "vstake_wei": 42050000000000000000000,
+   "vshares": 42050000000000000000000,
+   "dstake_wei": 0,
+   "dshares": 0,
+   "vdeposit_wei": 0,
+   "vwithdrawal_wei": 0,
+   "has_unclaimed_rewards": true,
+   "pending_deposit_wei": 0,
+   "pending_withdrawal_wei": 0,
+   "is_banned": true,
+   "in_selectable_set": false,
+   "banned_record": {
+    "validator": "0x0c1200dedb4b2663a9ff082effc7183ba652d261",
+    "until_epoch_banned": 4,
+    "permanently_banned": false
+   },
+   "quarantined_record": {
+    "validator": "0x0c1200dedb4b2663a9ff082effc7183ba652d261",
+    "until_epoch_banned": 4,
+    "permanently_banned": false
+   }
+  }
+ ],
+ "events": [
+  {
+   "event": "ValidatorPrime",
+   "block_number": 954836,
+   "tx_hash": "0x10daa8d9d8ce99bf889c00b92ad77305da97d3cfe697fd55ecc03cc754fcf3a5",
+   "log_index": 8,
+   "validator": "0x0000000000000000000000000000000000000000",
+   "epoch": 2,
+   "validator_rewards_wei": 0,
+   "delegator_rewards_wei": 0,
+   "fee_rewards_wei": 0,
+   "fee_penalties_wei": 0,
+   "system_prime": true
+  },
+  {
+   "event": "ValidatorDeposit",
+   "block_number": 954836,
+   "tx_hash": "0x10daa8d9d8ce99bf889c00b92ad77305da97d3cfe697fd55ecc03cc754fcf3a5",
+   "log_index": 10,
+   "validator": "0x63626704535f85300876db236f428d41ee5fa769",
+   "amount_wei": 50000000000000000000000
+  },
+  {
+   "event": "ValidatorDeposit",
+   "block_number": 955643,
+   "tx_hash": "0xed76672cc1d3132449205f515fece34d4b855b0352d6b03a301d8a75fe302f62",
+   "log_index": 0,
+   "validator": "0xe4e644f82a63d0691cddc94ce72c53d567cdff86",
+   "amount_wei": 42000000000000000000000
+  },
+  {
+   "event": "ValidatorDeposit",
+   "block_number": 955646,
+   "tx_hash": "0x4d8e82edfe82da622e3e96e45781c952b0314c1af2de1a99cd80cfffd15e9fdc",
+   "log_index": 0,
+   "validator": "0xe4e644f82a63d0691cddc94ce72c53d567cdff86",
+   "amount_wei": 500000003102440000000
+  }
+ ],
+ "scan_from_block": 954317,
+ "scan_to_block": 956316
+}

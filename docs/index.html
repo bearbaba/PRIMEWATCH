@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRIMEWATCH — Clarke Staking &amp; Priming Risk Monitor</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#0b1020;color:#e8ecf6}
+main{max-width:960px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:28px;margin:0 0 8px} h2{margin-top:36px;border-bottom:1px solid #26304d;padding-bottom:6px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;word-break:break-all}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}
+th,td{border:1px solid #26304d;padding:6px 8px;text-align:left} th{background:#141c33}
+.badge{padding:2px 8px;border-radius:10px;font-weight:700;font-size:12px}
+.safe{background:#14532d;color:#bbf7d0} .watch{background:#713f12;color:#fde68a} .alarm{background:#7f1d1d;color:#fecaca}
+.card{background:#111830;border:1px solid #26304d;border-radius:10px;padding:16px;margin:16px 0}
+a{color:#93c5fd} .muted{color:#9aa7c7;font-size:14px}
+</style></head><body><main>
+<h1>PRIMEWATCH</h1>
+<p>Clarke staking &amp; priming risk monitor for GenLayer validators. Read-only:
+public JSON-RPC reads of the Staking contract, verified slash mechanics,
+SAFE / WATCH / ALARM verdicts per validator.</p>
+<div class="card">
+<p><strong>Live snapshot</strong> — block 956316 · epoch 2 ·
+minimum stake 42,000.000 GEN · selectable 48/107 joined ·
+overall risk <span class="badge alarm">ALARM</span></p>
+<p class="muted">Epoch 2 started at unix 1796907937; earliest next epoch
+unix 1796994337 (26567s after the snapshot block;
+canAdvance: false). Staking resolved via AddressManager:
+<span class="mono">0x711d111510af2bb35c3929b709677a1e9f8ffce2</span>. Data baked from
+<a href="snapshot-2026-12-11.json">snapshot-2026-12-11.json</a>; re-run the monitor for fresh values.</p>
+</div>
+<h2>Validators</h2>
+<table><tr><th>Validator</th><th>Risk</th><th>vStake (GEN)</th><th>Pending deposit (GEN)</th>
+<th>ePrimed</th><th>Selectable</th><th>Loss 1 event</th><th>Loss 3 events</th><th>Re-entry after 3</th></tr>
+<tr><td class="mono">0xfd24f8a2…bd1f04</td>
+<td><span class="badge watch">WATCH</span></td>
+<td>1.000</td><td>42,000.000</td>
+<td>2</td><td>no</td>
+<td>336.008</td><td>1,008.024</td>
+<td>1,007.024</td></tr><tr><td class="mono">0x80f49656…f64c32</td>
+<td><span class="badge watch">WATCH</span></td>
+<td>42,000.000</td><td>0.000</td>
+<td>2</td><td>yes</td>
+<td>336.000</td><td>1,008.000</td>
+<td>1,008.000</td></tr><tr><td class="mono">0x15bdd9ed…76c5e2</td>
+<td><span class="badge watch">WATCH</span></td>
+<td>42,000.000</td><td>0.000</td>
+<td>2</td><td>yes</td>
+<td>336.000</td><td>1,008.000</td>
+<td>1,008.000</td></tr><tr><td class="mono">0xed1fd29b…9d52c3</td>
+<td><span class="badge watch">WATCH</span></td>
+<td>42,000.000</td><td>0.000</td>
+<td>2</td><td>yes</td>
+<td>336.000</td><td>1,008.000</td>
+<td>1,008.000</td></tr><tr><td class="mono">0x0c1200de…52d261</td>
+<td><span class="badge alarm">ALARM</span></td>
+<td>42,050.000</td><td>0.000</td>
+<td>0</td><td>no</td>
+<td>336.400</td><td>1,009.200</td>
+<td>959.200</td></tr></table>
+<h3 class='mono'>0xfd24f8a2374ee17c771ab5cbadbcf03776bd1f04</h3><ul><li>pending deposit crosses the minimum stake once priced; the prime window opens next epoch (epoch 3 prime -> selection epoch 4)</li></ul><h3 class='mono'>0x80f49656ba8640f213c803a307e6924b60f64c32</h3><ul><li>validator is selectable but node status is unknown; confirm the node is serving</li><li>buffer is thinner than one idleness event (336.000 GEN): a single strike drops the validator below the minimum stake at enactment</li></ul><h3 class='mono'>0x15bdd9ed404e8cf50f47f6352b71edbcde76c5e2</h3><ul><li>validator is selectable but node status is unknown; confirm the node is serving</li><li>buffer is thinner than one idleness event (336.000 GEN): a single strike drops the validator below the minimum stake at enactment</li></ul><h3 class='mono'>0xed1fd29b658c9421bcd2fdcd2d10fa00889d52c3</h3><ul><li>validator is selectable but node status is unknown; confirm the node is serving</li><li>buffer is thinner than one idleness event (336.000 GEN): a single strike drops the validator below the minimum stake at enactment</li></ul><h3 class='mono'>0x0c1200dedb4b2663a9ff082effc7183ba652d261</h3><ul><li>validator is banned/quarantined in the current epoch window</li></ul>
+<h2>Banned / quarantined (live)</h2>
+<table><tr><th>Validator</th><th>Until epoch</th><th>Permanent</th></tr><tr><td class='mono'>0x0c1200dedb4b2663a9ff082effc7183ba652d261</td><td>4</td><td>false</td></tr><tr><td class='mono'>0x74ba5d8a0dc03c48bc2dd102c716816d400adf7f</td><td>4</td><td>false</td></tr></table>
+<p class="muted">Both records show un-deducted stake: the epoch-2 slash enacts at prime epoch 4 (E+2 rule).</p>
+<h2>Event scan — blocks 954317–956316</h2>
+<ul><li>ValidatorDeposit: 3</li><li>ValidatorPrime: 1</li></ul>
+<p class="muted">The single ValidatorPrime in the window carries validator = address(0): a join-flow
+system prime (block 954836), flagged as such rather than attributed to a validator.</p>
+<h2>Why priming risk matters</h2>
+<p><code>validatorPrime</code> is permissionless and a prime in epoch N serves selection in N+1.
+An offline validator can be primed into selection by a third party (including a filterless
+<code>prime-all</code> run) and accrue idleness strikes: 100 bps per event into a 1,000 bps epoch
+bucket, self-stake bears 80% of the rate (336 GEN per event at 42,001 GEN), 3 strikes trigger a
+quarantine ban [E, E+2), and the slash enacts at prime epoch E+2. The SDK <code>needsPriming</code>
+flag reads false during the decisive epoch; PRIMEWATCH computes the real prime window instead.
+Full mechanics and sources: <a href="RISK-MODEL.md">RISK-MODEL.md</a> ·
+<a href="EVIDENCE.md">EVIDENCE.md</a> · <a href="https://github.com/bearbaba/PRIMEWATCH">README</a></p>
+<p class="muted">Read-only observation: no keys, no transactions. Slash parameters are the live Clarke
+values verified 2026-12-11 and are governance-adjustable. Node status is operator-supplied input.</p>
+</main></body></html>
